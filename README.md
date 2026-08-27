@@ -1,66 +1,77 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Rentalin - Sistem Manajemen & Rental Mobil Berbasis Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi ini mencakup alur operasional rental mobil dari sisi Pelanggan (katalog, validasi jadwal sewa, pengembalian unit mandiri, dan cetak invoice) hingga sisi Administrator (kelola armada, pemantauan sewa aktif & overdue, rekapitulasi pengembalian & pendapatan, serta manajemen data pelanggan).
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tools, Framework, & Library yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Backend Framework: Laravel 10 (PHP 8.2)
+- Database Engine: MySQL
+- Frontend Architecture: Laravel Blade & Bootstrap 5
+- UI Icons: Bootstrap Icons
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Sisi Pengguna (Pelanggan / Customer)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Autentikasi & Registrasi: Form pendaftaran pelanggan dilengkapi data Nomor Telepon, Alamat, dan Nomor SIM.
+- Katalog Unit & Validasi Jadwal Real-time: Pengecekan otomatis ketersediaan armada agar tidak terjadi bentrok jadwal peminjaman (schedule overlapping).
+- Riwayat Sewa Saya: Pemantauan status unit yang sedang disewa.
+- Pengembalian Unit Mandiri: Verifikasi nomor plat fisik kendaraan secara tepat sebelum menyelesaikan transaksi sewa.
+- Sistem Perhitungan Biaya & Denda:
+    - Tarif sewa dasar dihitung per 24 jam (1 hari penuh).
+    - Kelebihan waktu dihitung otomatis sebesar 5% per jam dari tarif harian unit mobil.
+    - Terdapat batas plafon pembulatan otomatis ke 1 hari sewa jika kelebihan jam mencapai >= 20 jam (100%).
+- Invoice Digital: Bukti rincian pembayaran yang dilengkapi fitur cetak struk langsung.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Sisi Administrator
 
-## Laravel Sponsors
+- Dashboard Ringkasan: Statistik ketersediaan armada, total transaksi aktif, dan akumulasi pendapatan.
+- Kelola Mobil (CRUD): Tambah, edit tarif sewa, kelola plat nomor, dan hapus unit armada dilengkapi filter status (Tersedia / Sedang Disewa).
+- Data Sewa Aktif: Pemantauan jadwal peminjaman berjalan serta deteksi otomatis status Overdue (melewati batas waktu).
+- Rekapitulasi Pengembalian: Laporan transaksi selesai beserta akumulasi total omset sewa yang diterima.
+- Data Pelanggan: Rekapitulasi informasi pengguna terdaftar beserta kontak telepon/WhatsApp, nomor SIM, alamat, dan total pemesanan.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+---
 
-### Premium Partners
+## Panduan Instalasi & Menjalankan Project
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. Clone Repository:
+2. Install Dependency PHP
+3. Konfigurasi Environment (.env). Sesuaikan pengaturan koneksi database pada file .env
 
-## Contributing
+4. Setup Database:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Buat database baru bernama 'rentalin' di MySQL / phpMyAdmin.
+- Import file 'rentalin.sql' yang telah disediakan di dalam direktori utama project ke database 'rentalin'.
 
-## Code of Conduct
+5. Jalankan Server Lokal:
+   php artisan serve
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Akses aplikasi melalui browser pada tautan: http://127.0.0.1:8000
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Kredensial Akun Pengujian (Demo Login)
 
-## License
+Untuk memudahkan evaluasi dan pengujian sistem, silakan gunakan akun demo yang sudah tersedia di database:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Administrator
+    - Email: admin@rentalin.id
+    - Password: password
+    - Keterangan: Akses penuh panel admin, kelola armada, & rekapitulasi
+
+- User
+    - Email: budi@gmail.com
+    - Password: password
+
+- User
+    - Email: siti@gmail.com
+    - Password: rahma123
+
+- User
+    - Email: asep@gmail.com
+    - Password: asep123
