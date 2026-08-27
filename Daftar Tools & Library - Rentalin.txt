@@ -1,0 +1,39 @@
+DAFTAR TOOLS, FRAMEWORK, DAN LIBRARY YANG DIGUNAKAN
+Technical Test - Web Programmer RSUD Konawe
+PT Jasamedika Saranatama
+
+Nama Pelamar: Intan Rahmi Chalik
+Nama Project: Rentalin (Sistem Manajemen & Rental Mobil Berbasis Web)
+
+==================================================
+
+1. BACKEND & FRAMEWORK
+   - PHP (Versi 8.2)
+   - Laravel Framework (Versi 10.x)
+   - Laravel Eloquent ORM (Database Query Builder & Model Relationship)
+   - Laravel Blade Templating Engine
+
+2. DATABASE & SERVER
+   - MySQL (Relational Database Management System)
+   - Apache Web Server (XAMPP Environment)
+
+3. FRONTEND & UI LIBRARY
+   - HTML5 & CSS3
+   - JavaScript (Vanilla JS / DOM Manipulation untuk kalkulasi denda & sewa real-time)
+   - Bootstrap 5.3 (CSS Framework & Responsive Grid Layout)
+   - Bootstrap Icons 
+
+4. DEPENDENCIES & LIBRARIES
+   - Carbon (Library manipulasi tanggal, waktu, dan selisih jam bawaan Laravel)
+   - Laravel Sanctum / Built-in Authentication (Sistem autentikasi role Admin & User)
+
+5. TOOLS PENGEMBANGAN (DEVELOPMENT TOOLS)
+   - Visual Studio Code (Source Code Editor)
+   - Git & GitHub (Version Control System & Repository Hosting)
+   - phpMyAdmin (Database Management Tool)
+   - Composer (PHP Dependency Manager)
+
+==================================================
+Keterangan Tambahan:
+- Seluruh kode sumber (source code) dan file database dump (rentalin.sql) telah disertakan di dalam repositori GitHub.
+- Panduan instalasi dan kredensial akun pengujian (demo login) tersedia pada file README.md.
